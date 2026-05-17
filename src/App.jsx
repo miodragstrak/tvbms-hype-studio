@@ -1,122 +1,175 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react"
+import { Navigate, Route, Routes, useLocation } from "react-router-dom"
 
-function App() {
-  const [count, setCount] = useState(0)
+import TopBar from "./layout/TopBar"
+import Sidebar from "./layout/Sidebar"
+import AssistantPanel from "./layout/AssistantPanel"
+import AccessGate from "./components/AccessGate"
+import Dashboard from "./components/Dashboard"
+import Timeline from "./components/Timeline"
+import {
+  AssistantWorkspace,
+  DistributionWorkspace,
+  LibraryWorkspace,
+} from "./components/Workspaces"
+import { mockSchedule } from "./data/mockSchedule"
+import { t } from "./i18n/translations"
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const channels = [
+  {
+    id: "serbia",
+    label: t.channels.names[0],
+    offset: 0,
+  },
+  {
+    id: "croatia",
+    label: t.channels.names[1],
+    offset: 5,
+  },
+  {
+    id: "bosnia",
+    label: t.channels.names[2],
+    offset: 10,
+  },
+  {
+    id: "montenegro",
+    label: t.channels.names[3],
+    offset: 15,
+  },
+]
 
-      <div className="ticks"></div>
+function addMinutes(time, offset) {
+  const [hours, minutes] =
+    time.split(":").map(Number)
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  const totalMinutes =
+    hours * 60 + minutes + offset
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  return `${String(Math.floor(totalMinutes / 60)).padStart(2, "0")}:${String(totalMinutes % 60).padStart(2, "0")}`
 }
 
-export default App
+function createChannelSchedules() {
+  return channels.reduce((schedules, channel) => {
+    schedules[channel.id] =
+      mockSchedule.map((movie) => ({
+        ...movie,
+        channel: channel.label,
+        id: `${channel.id}-${movie.id}`,
+        sourceId: movie.id,
+        start: addMinutes(movie.start, channel.offset),
+      }))
+
+    return schedules
+  }, {})
+}
+
+export default function App() {
+
+  const [hasAccess, setHasAccess] =
+    useState(() => localStorage.getItem("tvbms-studio-access") === "granted")
+
+  const [schedule, setSchedule] =
+    useState(createChannelSchedules)
+
+  const [selectedMovie, setSelectedMovie] =
+    useState(null)
+
+  const location =
+    useLocation()
+
+  if (!hasAccess) {
+    return (
+      <AccessGate
+        onUnlock={() => setHasAccess(true)}
+      />
+    )
+  }
+
+  return (
+    <div className="h-screen bg-[#020817] text-white flex flex-col">
+
+      <TopBar />
+
+      <div className="flex flex-1 overflow-hidden">
+
+        <Sidebar />
+
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+
+          <div
+            key={location.pathname}
+            className="route-enter flex min-h-0 flex-1 flex-col overflow-hidden"
+          >
+
+            <Routes>
+
+              <Route
+                path="/"
+                element={<Navigate to="/dashboard" replace />}
+              />
+
+              <Route
+                path="/dashboard"
+                element={(
+                  <Dashboard
+                    schedule={schedule}
+                  />
+                )}
+              />
+
+              <Route
+                path="/workspace/schedule"
+                element={(
+                  <Timeline
+                    schedule={schedule}
+                    setSchedule={setSchedule}
+                    selectedMovie={selectedMovie}
+                    setSelectedMovie={setSelectedMovie}
+                  />
+                )}
+              />
+
+              <Route
+                path="/workspace/library"
+                element={(
+                  <LibraryWorkspace
+                    schedule={schedule}
+                  />
+                )}
+              />
+
+              <Route
+                path="/workspace/assistant"
+                element={(
+                  <AssistantWorkspace
+                    selectedMovie={selectedMovie}
+                  />
+                )}
+              />
+
+              <Route
+                path="/workspace/distribution"
+                element={<DistributionWorkspace />}
+              />
+
+              <Route
+                path="*"
+                element={<Navigate to="/dashboard" replace />}
+              />
+
+            </Routes>
+
+          </div>
+
+        </div>
+
+        <AssistantPanel
+          schedule={schedule}
+          selectedMovie={selectedMovie}
+        />
+
+      </div>
+
+    </div>
+  )
+}

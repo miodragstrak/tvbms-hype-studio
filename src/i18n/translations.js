@@ -1,0 +1,162 @@
+export const activeLanguage = "sr"
+
+export const translations = {
+  sr: {
+    app: {
+      name: "TVBMS Studio",
+      subtitle: "AI broadcast operacije",
+    },
+    assistant: {
+      navigationLabel: "AI Asistent",
+      title: "AI Broadcast sistema",
+      subtitle: "Playout analiza",
+      selectPrompt:
+        "Izaberi blok rasporeda za pregled playout rizika, kontinuiteta i preporuka.",
+      selectedAsset: "Izabrani asset",
+      primaryFeed: "Primarni feed",
+      risk: "rizik",
+      overlapDetected: "Detektovano preklapanje",
+      gapBefore: "Praznina pre",
+      gapAfter: "Praznina posle",
+      continuityClear: "Kontinuitet čist",
+      continuityDetail: "Nema preklapanja ili veće praznine oko ovog bloka.",
+      recommendations: "AI preporuke",
+      engagementIndicators: "Engagement indikatori",
+    },
+    channels: {
+      title: "Kanali",
+      navigationTitle: "Sekcije",
+      regionalFeeds: "Regionalni feedovi",
+      names: [
+        "Hype Srbija",
+        "Hype Hrvatska",
+        "Hype Bosna",
+        "Hype Crna Gora",
+      ],
+    },
+    dashboard: {
+      title: "Broadcast Operacije",
+      kicker: "TVBMS komandni centar",
+      channelOperations: "Operacije kanala",
+      regionalFeedStatus: "Status regionalnih feedova",
+      aiAssistant: "AI asistent",
+      schedulingIntelligence: "AI raspored",
+      programmingOverview: "Pregled programa",
+      lineupConfidence: "Pouzdanost programske šeme",
+      contentLibrary: "Biblioteka sadržaja",
+      rightsInventory: "Autorska prava i inventar",
+      distribution: "Distribucija",
+      operatorsSync: "Operatori i sinhronizacija",
+      quickActions: "Brze akcije",
+      operationalCommands: "Operativne komande",
+      labels: {
+        available: "Dostupno",
+        channels: "Kanali",
+        confidence: "Pouzdanost",
+        conflicts: "Konflikti",
+        gaps: "Praznine",
+        movies: "Filmovi",
+        trending: "Trend",
+      },
+      details: {
+        collisionWarnings: "upozorenja na kolizije",
+        crossFeedAssets: "cross-feed sadržaji",
+        deadAirWindows: "prozori bez programa",
+        licensedToday: "licencirano danas",
+        regionalPlayout: "regionalni playout",
+        scheduleModel: "model rasporeda",
+      },
+      messages: {
+        available: "dostupno",
+        blocks: "blokova",
+        deadAirWarnings: "Upozorenja za dead-air",
+        expiringRights: "Prava ističu: 7 dana",
+        feedLocked: "Feed {number} / enkoder zaključan",
+        lineupToday: "Današnja šema",
+        missingRegionalDubs: "Nedostaju regionalne sinhronizacije: 3",
+        onAir: "U etru",
+        premieres: "Premijere",
+        primeTime:
+          "Prime-time poravnanje je najjače između 20:00 i 22:30. Zadrži regionalnu sinhronizaciju unutar jednog promo bloka.",
+        syncDrift: "sync drift 02s",
+        trendingGenres: "drama / akcija",
+      },
+      quickActionLabels: [
+        "Generiši raspored",
+        "Kreiraj regionalni feed",
+        "Ubaci promo blok",
+        "Emergency override",
+      ],
+    },
+    nav: {
+      dashboard: "Dashboard",
+      schedule: "Raspored",
+      library: "Biblioteka",
+      assistant: "AI Asistent",
+      distribution: "Distribucija",
+    },
+    status: {
+      aiModel: "AI model",
+      armed: "Aktivan",
+      playout: "Playout",
+      regionalSync: "Regionalni sync",
+      stable: "Stabilno",
+      watch: "Nadzor",
+    },
+    timeline: {
+      title: "Broadcast Timeline",
+      subtitle: "Balkan Regional Feed",
+      channel: "Kanal",
+      primaryPlayout: "Primarni playout",
+      frameAccurateSchedule: "frame-accurate raspored",
+      live: "Live",
+      automationArmed: "Automatika aktivna",
+      regionalFeed: "Regionalni feed",
+      tx: "TX",
+      conflict: "Konflikt",
+      gap: "Praznina",
+    },
+    workspaces: {
+      assistant: {
+        title: "AI Komandna Soba",
+        kicker: "AI operacije",
+        selectedContext: "Izabrani kontekst",
+        noSelection:
+          "Izaberi blok na timeline-u da vežeš AI analizu za živi programski asset.",
+        optimizer: "Prime-Time Optimizator",
+        optimizerText:
+          "Preporuka je da filmovi sa visokim zadržavanjem ostanu u sinhronizovanim regionalnim prime prozorima.",
+        conflictModel: "Model konflikata",
+        conflictText:
+          "AI panel nastavlja da prikazuje preklapanja, praznine, rizik i preporuke na nivou bloka.",
+      },
+      distribution: {
+        title: "Operatori i Feed Sync",
+        kicker: "Distribucioni prostor",
+        outageMonitor: "Nadzor ispada",
+        outageText: "Nema aktivnog hard outage-a. Emergency override ostaje spreman.",
+        syncDrift: "Sync drift detektovan na 02 sekunde. Pratimo pre eskalacije.",
+        available: "Regionalna dostupnost potvrđena. Feed lock je stabilan.",
+      },
+      library: {
+        title: "Inteligencija Biblioteke",
+        kicker: "Content prostor",
+        availableMovies: "Dostupni filmovi",
+        availableText: "Licencirani asseti spremni za regionalno planiranje.",
+        trendingGenres: "Trend žanrovi",
+        trendingText:
+          "Drama, akcija i naučna fantastika vode trenutni regionalni engagement model.",
+        rightsWatch: "Nadzor prava",
+        rightsText: "Sedam naslova treba proveru prava pre sledećeg weekly playout exporta.",
+        metadataText:
+          "Regionalne varijante su spremne. Promo pakovanje i metadata confidence su iznad broadcast praga.",
+      },
+    },
+  },
+  en: {},
+  hr: {},
+  bs: {},
+}
+
+export const t =
+  translations[activeLanguage]
